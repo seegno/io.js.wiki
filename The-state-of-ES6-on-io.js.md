@@ -1,6 +1,6 @@
 io.js is built against modern versions of V8. By keeping up-to-date with the latest releases of this engine, we ensure new features from the JavaScript ECMA-262 specification are brought to io.js developers in a timely manner, as well as continued performance and stability improvements.
 
-Version 1.0.0 of io.js ships with V8 3.31.71.4, well beyond version 3.26.33 that will be shipped with joyent/node@0.12.x. Due the advancements in the V8 engine regarding ES6 ("harmony") features, harmony runtime flags have been completely refactored on recent versions of V8 to accommodate this new reality.
+Version 1.0.0 of io.js ships with V8 3.31.71.4, well beyond version 3.26.33 that will be shipped with joyent/node@0.12.x. Due the advancements in the V8 engine regarding ES >= 5 ("harmony") features, harmony runtime flags have been completely refactored on recent versions of V8 to accommodate this new reality.
 
 On joyent/node@0.12.x (V8 3.26), the `--harmony` runtime flags enables all **completed**, **staged** and **in progress** ES6 features together, in bulk, with the exception of harmony semantics for `typeof`.  This meant that some really buggy or even broken features like *proxies* were just as readily available for developers as *generators*, which had very little or even no known-issues. As such, it was best practice to either enable only certain features by using specific runtime harmony feature flags (e.g. `--harmony-generators`), or simply enabling all of them and then using a restricted subset.
 
