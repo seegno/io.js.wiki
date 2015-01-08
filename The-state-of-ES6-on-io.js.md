@@ -1,0 +1,44 @@
+io.js is built against modern versions of v8. By keeping up-to-date with the latest releases of this engine, we ensure new features from the JavaScript ECMA-262 specification are brought to io.js developers in a timely manner, as well as continued performance and stability improvements.
+
+Version 1.0.0 of io.js ships with v8 3.31.71.4, well beyond version 3.26.33 that will be shipped with joyent/node@0.12.x. Due the advancements in the v8 engine regarding ES6 ("harmony") features, harmony runtime flags have been completely refactored on recent versions of v8 to accommodate this new reality.
+
+On joyent/node@0.12.x (v8 3.26), the `--harmony` runtime flags enables all **completed**, **staged** and **in progress** ES6 features together, in bulk, with the exception of harmony semantics for `typeof`.  This meant that some really buggy or even broken features like *proxies* were just as readily available for developers as *generators*, which had very little or even no known-issues. As such, it was best practice to either enable only certain features by using specific runtime harmony feature flags (e.g. `--harmony-generators`), or simply enabling all of them and then using a restricted subset.
+
+With io.js@1.x (v8 3.31+), all that complexity goes away. All harmony features are now logically split into three groups for **shipping**, **staged** and **in progress** features:
+
+- All **shipping** features, the ones that v8 has considered stable, like *generators*, *classes*, *object literals*, *templates*, *string extra methods* and many others are turned **on by default on io.js** and do **NOT** require any kind of runtime flag. 
+- Then there are **staged** features which are completed features that haven't had widespread usage yet and therefor are not considered stable by the v8 team (e.g. there might be some edge cases left to discover). This is probably the equivalent of the state of *generators* on 3.26. These are the "use at your own risk" type of features that now require a runtime flag - and, to much surprise, the `--harmony` flag (or its synonym, `--es_staging`). On io.js 1.0.0, this flag adds very little benefit because the only staged feature at this point is a `toString` improvement for ES6 tags. 
+- Finally, all **in progress** features can be activated individually by their respective harmony flag (e.g. `--harmony_arrow_functions`), although this is highly unrecommended unless for testing purposes.
+
+##### Which ES6 features ship with io.js by default (no runtime flag required)?
+
+* Block scoping (let, const, function, class).
+* Classes (strict mode).
+* Collections.
+* Generators.
+* Numeric literals.
+* Object literal extensions.
+* Promises.
+* String extra methods.
+* Symbols.
+* Template literals.
+
+You can view a more detailed list, including a comparison with other engines, on the [compat-table](https://kangax.github.io/compat-table/es6/) project page.
+
+##### I have my infrastructure set up to leverage the `--harmony` flag. Should I remove it?
+
+The current behaviour of the `--harmony` flag on io.js is to enable **staged** features only. After all, it is now a synonym of `--es_staging`. As mentioned above, these are completed features that have not been considered stable yet. If you want to play safe, especially on production environments, consider removing this runtime flag until it ships by default on v8 and, consequently, on io.js. It probably won't hurt anything to keep the flag enabled, but you're better off with its added complexity and management.
+
+##### How do I find which version of v8 ships with a particular version of io.js?
+
+io.js provides a simple way to list all dependencies and respective versions that ship with a specific binary through the `process` global object. In case of the v8 engine, type the following in your terminal to retrieve its version:
+
+```sh
+iojs -e 'console.log(process.versions.v8)'
+```
+
+E.g. output: `3.31.71.4`.
+
+##### How frequently do you plan on updating v8?
+
+A formal plan has not been discussed yet but the TC is looking into regular updates, especially if there are no breaking changes from v8's API. 
