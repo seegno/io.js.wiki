@@ -27,7 +27,7 @@ You can view a more detailed list, including a comparison with other engines, on
 
 ##### I have my infrastructure set up to leverage the `--harmony` flag. Should I remove it?
 
-The current behaviour of the `--harmony` flag on io.js is to enable **staged** features only. After all, it is now a synonym of `--es_staging`. As mentioned above, these are completed features that have not been considered stable yet. If you want to play safe, especially on production environments, consider removing this runtime flag until it ships by default on V8 and, consequently, on io.js. It probably won't hurt anything to keep the flag enabled, but you're better off with its added complexity and management.
+The current behaviour of the `--harmony` flag on io.js is to enable **staged** features only. After all, it is now a synonym of `--es_staging`. As mentioned above, these are completed features that have not been considered stable yet. If you want to play safe, especially on production environments, consider removing this runtime flag until it ships by default on V8 and, consequently, on io.js. It probably won't hurt anything to keep the flag enabled, but you're better off without its added complexity and management.
 
 ##### How do I find which version of V8 ships with a particular version of io.js?
 
