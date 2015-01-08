@@ -6,7 +6,7 @@ On joyent/node@0.12.x (V8 3.26), the `--harmony` runtime flag enabled all **comp
 
 With io.js@1.x (V8 3.31+), all that complexity goes away. All harmony features are now logically split into three groups for **shipping**, **staged** and **in progress** features:
 
-- All **shipping** features, the ones that V8 has considered stable, like *generators*, *object literal extensions*, *templates*, *new string methods* and many others are turned **on by default on io.js** and do **NOT** require any kind of runtime flag. 
+- All **shipping** features, the ones that V8 has considered stable, like *generators*, *templates*, *new string methods* and many others are turned **on by default on io.js** and do **NOT** require any kind of runtime flag. 
 - Then there are **staged** features which are almost-completed features that haven't been completely tested or updated to the latest spec yet and therefore are not considered stable by the V8 team (e.g. there might be some edge cases left to discover). This is probably the equivalent of the state of *generators* on 3.26. These are the "use at your own risk" type of features that now require a runtime flag: `--es_staging` (or its synonym, `--harmony`).
 - Finally, all **in progress** features can be activated individually by their respective harmony flag (e.g. `--harmony_arrow_functions`), although this is highly discouraged unless for testing purposes.
 
@@ -16,7 +16,6 @@ With io.js@1.x (V8 3.31+), all that complexity goes away. All harmony features a
 * Collections
 * Generators
 * Binary and octal literals
-* Object literal extensions
 * Promises
 * New String methods
 * Symbols
@@ -27,6 +26,7 @@ You can view a more detailed list, including a comparison with other engines, on
 ##### Which ES6 features are behind the `--es_staging` flag?
 
 * Classes (strict mode only)
+* Object literal extensions
 * `Symbol.toStringTag` (user-definable results for `Object.prototype.toString`)
 
 ##### I have my infrastructure set up to leverage the `--harmony` flag. Should I remove it?
